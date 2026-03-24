@@ -348,6 +348,9 @@ export const APP_METADATA: Record<
     showNsfw: {
         convert: convertToBoolean,
     },
+    smartSearch: {
+        convert: convertToBoolean,
+    },
     shouldUseInfiniteScroll: {
         convert: convertToBoolean,
     },
@@ -446,6 +449,7 @@ export const GLOBAL_METADATA_KEYS: AppMetadataKeys[] = [
     'hideLibraryEntries',
     'browseLanguages',
     'showNsfw',
+    'smartSearch',
     'lastUsedSourceId',
     'shouldShowOnlySourcesWithResults',
 

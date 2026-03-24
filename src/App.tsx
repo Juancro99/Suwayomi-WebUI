@@ -176,7 +176,7 @@ const MainApp = () => {
     const isMobileWidth = MediaQuery.useIsMobileWidth();
 
     const {
-        settings: { hideHistory },
+        settings: { hideHistory, smartSearch },
     } = useMetadataServerSettings();
 
     return (
@@ -276,7 +276,10 @@ const MainApp = () => {
                             <Route index element={<Navigate to={AppRoutes.browse.path(BrowseTab.SOURCES)} replace />} />
                             <Route path={AppRoutes.sources.childRoutes.browse.match} element={<SourceMangas />} />
                             <Route path={AppRoutes.sources.childRoutes.configure.match} element={<SourceConfigure />} />
-                            <Route path={AppRoutes.sources.childRoutes.searchAll.match} element={<WorkSearch />} />
+                            <Route
+                                path={AppRoutes.sources.childRoutes.searchAll.match}
+                                element={smartSearch ? <WorkSearch /> : <SearchAll />}
+                            />
                         </Route>
                         <Route path={AppRoutes.extension.match}>
                             {/* TODO: deprecated - "source" and "extension" page got merged into "browse" */}
