@@ -171,6 +171,16 @@ export const AppRoutes = {
             },
         },
     },
+    work: {
+        match: 'work',
+        path: '/work',
+        childRoutes: {
+            detail: {
+                match: ':workId',
+                path: (workId: string) => `/work/${workId}`,
+            },
+        },
+    },
     library: {
         match: 'library',
         path: (tab?: string, search?: string) =>

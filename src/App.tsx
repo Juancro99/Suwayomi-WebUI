@@ -38,6 +38,7 @@ const { DownloadQueue } = loadable(() => import('@/features/downloads/screens/Do
 const { Library } = loadable(() => import('@/features/library/screens/Library.tsx'), lazyLoadFallback);
 const { Manga } = loadable(() => import('@/features/manga/screens/Manga.tsx'), lazyLoadFallback);
 const { SearchAll } = loadable(() => import('@/features/global-search/screens/SearchAll.tsx'), lazyLoadFallback);
+const { WorkSearch } = loadable(() => import('@/features/global-search/screens/WorkSearch.tsx'), lazyLoadFallback);
 const { Settings } = loadable(() => import('@/features/settings/screens/Settings.tsx'), lazyLoadFallback);
 const { About } = loadable(() => import('@/features/settings/screens/About.tsx'), lazyLoadFallback);
 const { Backup } = loadable(() => import('@/features/backup/screens/Backup.tsx'), lazyLoadFallback);
@@ -91,6 +92,7 @@ const { GlobalReaderSettings } = loadable(
 const { More } = loadable(() => import('@/features/settings/screens/More.tsx'), lazyLoadFallback);
 const { Reader } = loadable(() => import('@/features/reader/screens/Reader.tsx'), lazyLoadFallback);
 const { HistorySettings } = loadable(() => import('@/features/history/screens/HistorySettings.tsx'), lazyLoadFallback);
+const { Work } = loadable(() => import('@/features/work/screens/Work.tsx'), lazyLoadFallback);
 
 if (import.meta.env.DEV) {
     // Adds messages only in a dev environment
@@ -274,7 +276,7 @@ const MainApp = () => {
                             <Route index element={<Navigate to={AppRoutes.browse.path(BrowseTab.SOURCES)} replace />} />
                             <Route path={AppRoutes.sources.childRoutes.browse.match} element={<SourceMangas />} />
                             <Route path={AppRoutes.sources.childRoutes.configure.match} element={<SourceConfigure />} />
-                            <Route path={AppRoutes.sources.childRoutes.searchAll.match} element={<SearchAll />} />
+                            <Route path={AppRoutes.sources.childRoutes.searchAll.match} element={<WorkSearch />} />
                         </Route>
                         <Route path={AppRoutes.extension.match}>
                             {/* TODO: deprecated - "source" and "extension" page got merged into "browse" */}
@@ -288,6 +290,9 @@ const MainApp = () => {
                         <Route path={AppRoutes.manga.match}>
                             <Route path={AppRoutes.manga.childRoutes.reader.match} element={null} />
                             <Route index element={<Manga />} />
+                        </Route>
+                        <Route path={AppRoutes.work.match}>
+                            <Route path={AppRoutes.work.childRoutes.detail.match} element={<Work />} />
                         </Route>
                         <Route path={AppRoutes.library.match} element={<Library />} />
                         <Route path={AppRoutes.updates.match} element={<Updates />} />
