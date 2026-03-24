@@ -10,6 +10,9 @@ import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import Switch from '@mui/material/Switch';
+import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { plural } from '@lingui/core/macro';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
@@ -28,6 +31,7 @@ import type { MetadataBrowseSettings } from '@/features/browse/Browse.types.ts';
 import type { ServerSettings as GqlServerSettings } from '@/features/settings/Settings.types.ts';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
+import { CustomTooltip } from '@/base/components/CustomTooltip.tsx';
 
 type ExtensionsSettings = Pick<GqlServerSettings, 'maxSourcesInParallel' | 'localSourcePath' | 'extensionRepos'>;
 
@@ -51,7 +55,7 @@ export const BrowseSettings = () => {
     };
 
     const {
-        settings: { hideLibraryEntries, showNsfw },
+        settings: { hideLibraryEntries, showNsfw, smartSearch },
     } = useMetadataServerSettings();
     const updateMetadataServerSettings = createUpdateMetadataServerSettings<keyof MetadataBrowseSettings>((e) =>
         makeToast(t`Failed to save changes`, 'error', getErrorMessage(e)),
@@ -90,6 +94,24 @@ export const BrowseSettings = () => {
                     checked={showNsfw}
                     onChange={() => updateMetadataServerSettings('showNsfw', !showNsfw)}
                 />
+            </ListItem>
+            <ListItem>
+                <ListItemText
+                    primary={
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                            <span>{t`Smart search`}</span>
+                            <CustomTooltip
+                                title={t`Group matching entries from different sources into one work, show every available source together, and recommend the best option automatically.`}
+                            >
+                                <IconButton size="small" sx={{ p: 0.25 }}>
+                                    <InfoOutlinedIcon fontSize="small" />
+                                </IconButton>
+                            </CustomTooltip>
+                        </Box>
+                    }
+                    secondary={t`Group results by work instead of listing each source separately`}
+                />
+                <Switch edge="end" checked={smartSearch} onChange={() => updateMetadataServerSettings('smartSearch', !smartSearch)} />
             </ListItem>
             <NumberSetting
                 settingTitle={t`Parallel source requests`}
