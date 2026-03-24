@@ -37,6 +37,14 @@ msgstr "Una interfaz web centrada en la previsualización creada con svelte"
 msgid "A-Z"
 msgstr "A-Z"
 
+#: src/features/browse/screens/BrowseSettings.tsx
+msgid "Group matching entries from different sources into one work, show every available source together, and recommend the best option automatically."
+msgstr "Agrupa entradas similares de distintas fuentes en una sola obra, muestra todas las fuentes juntas y recomienda automaticamente la mejor opcion."
+
+#: src/features/browse/screens/BrowseSettings.tsx
+msgid "Group results by work instead of listing each source separately"
+msgstr "Agrupa los resultados por obra en lugar de listar cada fuente por separado"
+
 #: src/features/navigation-bar/NavigationBar.constants.ts
 #: src/features/settings/screens/About.tsx
 msgid "About"
@@ -45,6 +53,10 @@ msgstr "Acerca de"
 #: src/features/device/screens/DeviceSetting.tsx
 msgid "Active device"
 msgstr "Dispositivo activo"
+
+#: src/features/browse/screens/BrowseSettings.tsx
+msgid "Smart search"
+msgstr "Busqueda inteligente"
 
 #: src/base/components/buttons/ButtonSelect.tsx
 msgid "Active setting"
